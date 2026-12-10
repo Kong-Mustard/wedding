@@ -292,13 +292,24 @@ var WEDDING = {
   // ===== รูปภาพ: ใส่ ID รูปจาก Google Drive (ส่วนระหว่าง /d/ กับ /view ในลิงก์แชร์) หรือลิงก์รูป =====
   bgImage: BG_RINGS,  // ภาพพื้นหลังบนมือถือ (จอแนวตั้ง): BG_RINGS = รูปแหวน / '' = พื้นผ้าซาตินขาว / หรือใส่ ID รูปจาก Drive
   bgImageWide: BG_RINGS_WIDE,  // ภาพพื้นหลังบนคอม/แท็บเล็ตแนวนอน (ว่าง '' = ใช้รูปเดียวกับมือถือ)
-  couplePhoto: '1LYnascn4zVfsuYyyeDrk0RmHxv_ZhiJX',   // รูปในหน้าขอบคุณ (ว่าง = ไม่แสดง)
-  gallery: [          // รูปในแกลเลอรี เรียงตามลำดับ (ว่าง [] = ซ่อนแกลเลอรี)
-    '1iZ6DCdVA6kkitaz1-I8RdXWcyA6eoo3y',
-    '1LYnascn4zVfsuYyyeDrk0RmHxv_ZhiJX',
-    '18NN85ih-tqMW7_sUidtfRaV-j9U_D_48',
-    '1HS6kFe7A7b6BOwxPjKkJnKEWhChnz1yH'
+  couplePhoto: '1ptw-m7wFOrwZgaZ0XNS8q5KZSdkaHyK0',   // รูปในหน้าขอบคุณ: 1D7A8228 (ว่าง '' = ไม่แสดง)
+  // รูปในแกลเลอรี: ID รูปจาก Google Drive เรียงตามลำดับ / ว่าง = ซ่อนแกลเลอรี
+  // รูปแนวนอนใส่ pos เพื่อเลือกจุดกึ่งกลางที่จะครอป (เช่น '31% 50%' = เลื่อนไปทางซ้าย)
+  gallery: [
+    { id: '1GUcEK0gjfLL8WHKzgscx4AED3n1fdqkO', pos: '31% 50%' },  // 1W9A3024
+    '1vLpVVhSROeM-aMZ6n_v6NkLe-NexiKpu',  // 1W9A3152
+    '1RWzdh42ehjFS3IKQ1tKj8QGxmrm0CGKw',  // 1W9A3216
+    '11lYyKkVP1t0o2sOdy2DtD1RktxoA9TjV',  // 1W9A3329-2
+    '1YnwjeNlPDI7omgu0gTsE0UaAV8DFdZTw',  // 1W9A3420
+    '18AkaFKgYVwh9sDbGxwLoQEvCtEoF68bo',  // 1W9A3456
+    '1Z8bSViWlJPiP1ufJCweRfxC34N0C3wf6',  // 1W9A3491
+    '1SZm7CAY8OZaGABQoxlT1F2UZrXDHJ4o6',  // 1W9A3502
+    '1ptw-m7wFOrwZgaZ0XNS8q5KZSdkaHyK0',  // 1D7A8228
+    { id: '1S-rypEsN7gSFBFC12TM_UMknlX0C6H5g', pos: '33% 50%' },  // 1D7A8244
+    { id: '1iJUVRKXB8nWeKuKYEht7AzHCouAz_03O', pos: '33% 50%' },  // 1D7A8318
+    '1ZqgAgiju5xTqgk1YJffzpYAWRzh-nVo2'  // 1W9A2784
   ],
+  galleryAutoSec: 3.5,   // แกลเลอรีเลื่อนเองทุกกี่วินาที (0 = ไม่เลื่อนเอง)
   maxFollowers: 10,
   // ลิงก์ Apps Script (/exec) ที่ใช้บันทึกคำตอบลง Google Sheet
   scriptUrl: 'https://script.google.com/macros/s/AKfycbwt8ZwUEYs7ZN4QMkteTwBrM0ISJJPC8CHHW7xCxcGNIQLSLptwqV07S9NmaqwKM70mPA/exec'
@@ -306,7 +317,7 @@ var WEDDING = {
 /* =================================================== */
 
 var $ = function(id){ return document.getElementById(id); };
-function img(v){ return (v.indexOf('http') === 0 || v.indexOf('data:') === 0 || /\.(jpe?g|png|webp)$/i.test(v)) ? v : 'https://lh3.googleusercontent.com/d/' + v + '=w1600'; }
+function img(v){ return (v.indexOf('http') === 0 || v.indexOf('data:') === 0 || /\.(jpe?g|png|webp)$/i.test(v)) ? v : 'https://lh3.googleusercontent.com/d/' + v + '=s2000'; }
 var attending = null, followers = 0;
 
 // ---- วาดช่อใบไม้รอบโลโก้ ----
@@ -375,7 +386,9 @@ if (WEDDING.bgImage || WEDDING.bgImageWide) { setBg(); window.addEventListener('
 if (WEDDING.gallery.length) {
   WEDDING.gallery.forEach(function(v, i){
     var im = document.createElement('img');
-    im.src = img(v); im.alt = 'ภาพที่ ' + (i + 1); im.loading = 'lazy';
+    var src = typeof v === 'string' ? v : v.id;
+    im.src = img(src); im.alt = 'ภาพที่ ' + (i + 1); im.loading = i < 2 ? 'eager' : 'lazy';
+    if (v.pos) im.style.objectPosition = v.pos;
     $('track').appendChild(im);
     var d = document.createElement('i'); if (i === 0) d.className = 'on';
     $('gdots').appendChild(d);
@@ -384,6 +397,22 @@ if (WEDDING.gallery.length) {
     var t = $('track'), w = t.firstElementChild.offsetWidth + 12, n = Math.round(t.scrollLeft / w);
     Array.prototype.forEach.call($('gdots').children, function(d, i){ d.classList.toggle('on', i === n); });
   }, { passive: true });
+  // ---- เลื่อนรูปอัตโนมัติ ----
+  if (WEDDING.galleryAutoSec > 0 && WEDDING.gallery.length > 1) {
+    var gIdx = 0, gPauseUntil = 0;
+    var gStep = function(){ var t = $('track'); return t.firstElementChild.offsetWidth + 12; };
+    // แขกแตะ/ปัดเอง → หยุดเลื่อนอัตโนมัติชั่วคราว 6 วินาที
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function(ev){
+      $('track').addEventListener(ev, function(){ gPauseUntil = Date.now() + 6000; }, { passive: true });
+    });
+    setInterval(function(){
+      if (document.hidden || Date.now() < gPauseUntil) return;
+      var t = $('track');
+      gIdx = Math.round(t.scrollLeft / gStep()) + 1;
+      if (gIdx >= WEDDING.gallery.length) gIdx = 0;
+      t.scrollTo({ left: gIdx * gStep(), behavior: 'smooth' });
+    }, WEDDING.galleryAutoSec * 1000);
+  }
 } else $('gallery').style.display = 'none';
 
 // ---- นับถอยหลัง (อัปเดตทุกวินาที) ----
