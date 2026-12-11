@@ -11,11 +11,12 @@
 <style>
   /* ===== 🎨 สีธีม: Earth tone + พาสเทลชมพูอ่อน / ฟ้าอ่อน ===== */
   :root{
-    --gold:#8a6a42;
-    --gold-dark:#5e4228;
-    --line:#e3d6c3;
-    --text:#4e3b27;
-    --muted:#7a6650;
+    --gold:#8a6a2e;        /* สีทอง (ตัวเน้น/ลายเส้น) */
+    --gold-dark:#44290e;   /* สีน้ำตาลเข้ม (หัวข้อ/ปุ่ม) ตามธีม Canva */
+    --line:#e8dcc6;
+    --text:#44290e;
+    --muted:#7a6248;
+    --cream:#fffdf6;       /* สีพื้นครีม */
     --pink:#f6d5dc;
     --blue:#d3e6f3;
   }
@@ -25,23 +26,21 @@
     padding:28px 16px 40px;
     /* พื้นผ้าซาตินขาว แต้มชมพูอ่อน-ฟ้าอ่อนจางๆ */
     background:
-      radial-gradient(60% 40% at 0% 0%,rgba(246,213,220,.55) 0%,rgba(246,213,220,0) 100%),
-      radial-gradient(60% 40% at 100% 100%,rgba(211,230,243,.55) 0%,rgba(211,230,243,0) 100%),
       linear-gradient(112deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 14%,rgba(255,255,255,0) 26%),
       linear-gradient(118deg,rgba(0,0,0,0) 30%,rgba(120,105,90,.08) 40%,rgba(255,255,255,.95) 50%,rgba(0,0,0,0) 60%),
       linear-gradient(105deg,rgba(0,0,0,0) 62%,rgba(120,105,90,.07) 72%,rgba(255,255,255,.9) 82%,rgba(0,0,0,0) 92%),
-      linear-gradient(180deg,#f8f5f2 0%,#f1ede9 50%,#f8f6f3 100%);
+      linear-gradient(180deg,#fffdf6 0%,#f8f3e8 50%,#fffdf6 100%);
     background-attachment:fixed;background-size:cover;background-position:center;
   }
   /* ภาพพื้นหลัง: ใช้ชั้นแยกที่ตรึงไว้ (ใช้ได้ทั้ง iPhone และ Android) */
   .bgphoto{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;pointer-events:none}
-  .bgphoto::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.62)}   /* ความจางของรูป: เลขมาก = รูปจางลง (0-1) */
+  .bgphoto::after{content:"";position:absolute;inset:0;background:rgba(255,253,246,.62)}   /* ความจางของรูป: เลขมาก = รูปจางลง (0-1) */
   .page{position:relative;z-index:1;max-width:460px;margin:0 auto}
   .fade{animation:rise .9s ease both}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
   /* ===== ส่วนการ์ด ===== */
-  .invite{text-align:center;color:var(--gold);text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+  .invite{text-align:center;color:var(--gold);text-shadow:0 0 6px rgba(255,253,246,.95),0 0 2px rgba(255,253,246,.95)}
   .crest{position:relative;width:205px;height:205px;margin:0 auto}
   .crest svg{position:absolute;inset:0;width:100%;height:100%}
   .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -62,8 +61,11 @@
   .venue{font-size:15px;line-height:1.6;font-weight:400}
   .venue .en{font-size:14px;letter-spacing:.3px}
   .mapLink{display:inline-block;margin-top:10px;padding:8px 18px;border:1.5px solid var(--gold);border-radius:999px;
-    font-size:14px;font-weight:500;color:var(--gold-dark);text-decoration:none;background:rgba(255,255,255,.7)}
+    font-size:14px;font-weight:500;color:var(--gold-dark);text-decoration:none;background:rgba(255,253,246,.8)}
   .mapLink:active{background:var(--pink)}
+  .mapqr-box{margin:12px auto 0;text-align:center}
+  .mapqr{display:block;width:120px;height:120px;margin:0 auto;border-radius:8px;box-shadow:0 2px 10px rgba(68,41,14,.12)}
+  .mapqr-box small{display:block;margin-top:6px;font-size:12px;font-weight:400;color:var(--muted)}
   .theme{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0 2px}
   .theme .lbl{font-weight:600;font-size:15px;white-space:nowrap}
   .theme-note{font-size:12px;font-weight:400;color:var(--muted);margin-bottom:8px}
@@ -85,12 +87,10 @@
   .gdots i.on{background:var(--gold);width:18px;border-radius:4px}
 
   /* ===== ส่วนตอบรับ ===== */
-  .card{margin-top:26px;background:rgba(255,255,255,.88);border-radius:22px;padding:26px 20px;
+  .card{margin-top:26px;background:rgba(255,253,246,.92);border-radius:22px;padding:26px 20px;
     box-shadow:0 14px 40px rgba(110,85,55,.13);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .countdown{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
-  .countdown div{border-radius:12px;padding:8px 0;width:62px;text-align:center;border:1px solid var(--line);background:#fbf8f4}
-  .countdown div:nth-child(odd){background:#fdf1f4;border-color:#f1d9df}
-  .countdown div:nth-child(even){background:#f1f7fc;border-color:#d8e7f2}
+  .countdown div{border-radius:12px;padding:8px 0;width:62px;text-align:center;border:1.5px solid var(--gold-dark);background:#fff}
   .countdown b{display:block;font-size:20px;font-weight:500;color:var(--gold-dark);font-variant-numeric:tabular-nums}
   .countdown span{font-size:11px;color:var(--muted)}
   h3{font-weight:500;font-size:21px;text-align:center;color:var(--gold-dark)}
@@ -102,7 +102,7 @@
   .choice button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 6px;
     font:500 14px 'Prompt';color:var(--text);cursor:pointer;transition:.2s;white-space:nowrap}
   .choice button .ic{display:block;font-size:22px;margin-bottom:2px}
-  .choice button.active{border-color:var(--gold);background:var(--gold);color:#fff;transform:scale(1.03)}
+  .choice button.active{border-color:var(--gold-dark);background:var(--gold-dark);color:#fff;transform:scale(1.03)}
 
   .fields{max-height:0;overflow:hidden;transition:max-height .5s ease}
   .fields.open{max-height:1000px}
@@ -125,8 +125,8 @@
   .side label:has(input[value="เจ้าบ่าว"]:checked){border-color:#9cc3df;background:var(--blue);font-weight:500;color:var(--gold-dark)}
   .side label:has(input[value="เจ้าสาว"]:checked){border-color:#e8aab8;background:var(--pink);font-weight:500;color:var(--gold-dark)}
 
-  .submit{width:100%;margin-top:20px;border:none;border-radius:16px;padding:15px;font:500 17px 'Prompt';color:#fff;background:var(--gold);cursor:pointer}
-  .submit:hover{background:var(--gold-dark)}
+  .submit{width:100%;margin-top:20px;border:none;border-radius:16px;padding:15px;font:500 17px 'Prompt';color:#fff;background:var(--gold-dark);cursor:pointer}
+  .submit:hover{background:#5c3a17}
   .submit:disabled{opacity:.6;cursor:wait}
   .err{color:#c0392b;font-size:14px;text-align:center;margin-top:8px;min-height:18px}
 
@@ -139,7 +139,7 @@
   .letter .sign{display:block;margin-top:8px;font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold)}
   .btns{display:flex;flex-direction:column;gap:10px}
   .btns a,.btns button{display:block;text-decoration:none;border-radius:14px;padding:12px;font:500 15px 'Prompt';border:1.5px solid var(--gold);color:var(--gold-dark);background:#fff;cursor:pointer}
-  .btns a.fill{background:var(--gold);color:#fff}
+  .btns a.fill{background:var(--gold-dark);border-color:var(--gold-dark);color:#fff}
 </style>
 </head>
 <body>
@@ -168,6 +168,7 @@
 
     <p class="venue"><span id="venueTh"></span><br><span class="en" id="venueEn"></span></p>
     <a class="mapLink" id="mapLink" target="_blank" rel="noopener">📍 ดูแผนที่โรงแรม</a>
+    <div class="mapqr-box"><svg class="mapqr" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="QR แผนที่โรงแรม"><rect width="45" height="45" fill="#fff"/><path fill="#44290e" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM16 2h1v1h-1zM23 2h3v1h-3zM28 2h1v1h-1zM31 2h2v1h-2zM36 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h3v1h-3zM19 3h2v1h-2zM22 3h1v1h-1zM27 3h2v1h-2zM30 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h2v1h-2zM28 4h4v1h-4zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h3v1h-3zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h2v1h-2zM15 5h1v1h-1zM17 5h2v1h-2zM20 5h2v1h-2zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM33 5h2v1h-2zM36 5h1v1h-1zM38 5h3v1h-3zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM28 6h1v1h-1zM30 6h2v1h-2zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h3v1h-3zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h3v1h-3zM26 7h3v1h-3zM30 7h3v1h-3zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h7v1h-7zM12 9h2v1h-2zM16 9h2v1h-2zM20 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM32 9h3v1h-3zM2 10h1v1h-1zM4 10h1v1h-1zM8 10h2v1h-2zM11 10h1v1h-1zM14 10h1v1h-1zM16 10h3v1h-3zM21 10h2v1h-2zM25 10h2v1h-2zM30 10h1v1h-1zM37 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM3 11h2v1h-2zM6 11h2v1h-2zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM29 11h6v1h-6zM36 11h1v1h-1zM40 11h3v1h-3zM2 12h8v1h-8zM11 12h1v1h-1zM13 12h2v1h-2zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h2v1h-2zM24 12h2v1h-2zM27 12h3v1h-3zM33 12h1v1h-1zM36 12h1v1h-1zM38 12h5v1h-5zM2 13h2v1h-2zM5 13h3v1h-3zM11 13h3v1h-3zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h3v1h-3zM26 13h1v1h-1zM28 13h3v1h-3zM32 13h3v1h-3zM37 13h1v1h-1zM39 13h1v1h-1zM42 13h1v1h-1zM2 14h2v1h-2zM8 14h1v1h-1zM11 14h2v1h-2zM15 14h2v1h-2zM25 14h2v1h-2zM28 14h2v1h-2zM34 14h1v1h-1zM36 14h1v1h-1zM41 14h2v1h-2zM3 15h2v1h-2zM6 15h2v1h-2zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h2v1h-2zM24 15h1v1h-1zM26 15h1v1h-1zM31 15h1v1h-1zM34 15h1v1h-1zM36 15h2v1h-2zM39 15h2v1h-2zM42 15h1v1h-1zM3 16h1v1h-1zM7 16h7v1h-7zM15 16h1v1h-1zM17 16h2v1h-2zM20 16h2v1h-2zM23 16h2v1h-2zM26 16h2v1h-2zM29 16h1v1h-1zM31 16h2v1h-2zM34 16h3v1h-3zM38 16h1v1h-1zM42 16h1v1h-1zM2 17h3v1h-3zM9 17h2v1h-2zM15 17h1v1h-1zM18 17h1v1h-1zM24 17h3v1h-3zM28 17h1v1h-1zM33 17h4v1h-4zM39 17h1v1h-1zM41 17h2v1h-2zM2 18h1v1h-1zM6 18h3v1h-3zM12 18h1v1h-1zM14 18h1v1h-1zM21 18h2v1h-2zM29 18h2v1h-2zM34 18h3v1h-3zM42 18h1v1h-1zM2 19h6v1h-6zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h4v1h-4zM18 19h1v1h-1zM20 19h4v1h-4zM25 19h1v1h-1zM29 19h3v1h-3zM34 19h4v1h-4zM42 19h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h2v1h-2zM17 20h6v1h-6zM25 20h5v1h-5zM33 20h6v1h-6zM40 20h3v1h-3zM2 21h1v1h-1zM4 21h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM17 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h2v1h-2zM31 21h1v1h-1zM36 21h1v1h-1zM39 21h1v1h-1zM41 21h2v1h-2zM2 22h2v1h-2zM5 22h1v1h-1zM7 22h2v1h-2zM10 22h2v1h-2zM13 22h3v1h-3zM18 22h6v1h-6zM25 22h4v1h-4zM31 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM39 22h1v1h-1zM41 22h2v1h-2zM6 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM20 23h3v1h-3zM25 23h5v1h-5zM33 23h1v1h-1zM36 23h2v1h-2zM42 23h1v1h-1zM2 24h1v1h-1zM4 24h2v1h-2zM8 24h1v1h-1zM10 24h3v1h-3zM16 24h2v1h-2zM19 24h4v1h-4zM24 24h2v1h-2zM29 24h1v1h-1zM33 24h2v1h-2zM36 24h1v1h-1zM39 24h2v1h-2zM42 24h1v1h-1zM4 25h4v1h-4zM9 25h1v1h-1zM12 25h5v1h-5zM18 25h1v1h-1zM20 25h2v1h-2zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM32 25h1v1h-1zM35 25h1v1h-1zM37 25h3v1h-3zM41 25h2v1h-2zM5 26h1v1h-1zM7 26h2v1h-2zM10 26h3v1h-3zM17 26h2v1h-2zM21 26h2v1h-2zM25 26h2v1h-2zM30 26h1v1h-1zM34 26h4v1h-4zM39 26h2v1h-2zM42 26h1v1h-1zM2 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h8v1h-8zM23 27h1v1h-1zM25 27h2v1h-2zM29 27h2v1h-2zM32 27h2v1h-2zM35 27h3v1h-3zM39 27h1v1h-1zM41 27h2v1h-2zM2 28h1v1h-1zM6 28h5v1h-5zM14 28h2v1h-2zM18 28h4v1h-4zM23 28h4v1h-4zM29 28h5v1h-5zM36 28h1v1h-1zM38 28h5v1h-5zM3 29h2v1h-2zM12 29h2v1h-2zM15 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM29 29h2v1h-2zM32 29h4v1h-4zM37 29h1v1h-1zM39 29h1v1h-1zM41 29h1v1h-1zM2 30h1v1h-1zM5 30h1v1h-1zM7 30h2v1h-2zM10 30h2v1h-2zM13 30h1v1h-1zM17 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM30 30h1v1h-1zM34 30h1v1h-1zM36 30h2v1h-2zM42 30h1v1h-1zM3 31h1v1h-1zM5 31h3v1h-3zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h2v1h-2zM22 31h3v1h-3zM27 31h2v1h-2zM30 31h3v1h-3zM36 31h2v1h-2zM41 31h2v1h-2zM2 32h2v1h-2zM7 32h2v1h-2zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM16 32h2v1h-2zM19 32h1v1h-1zM22 32h4v1h-4zM30 32h1v1h-1zM33 32h3v1h-3zM38 32h1v1h-1zM42 32h1v1h-1zM5 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM14 33h1v1h-1zM18 33h1v1h-1zM21 33h2v1h-2zM24 33h1v1h-1zM29 33h2v1h-2zM32 33h1v1h-1zM34 33h1v1h-1zM36 33h2v1h-2zM39 33h1v1h-1zM41 33h1v1h-1zM2 34h3v1h-3zM7 34h4v1h-4zM13 34h1v1h-1zM15 34h3v1h-3zM20 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM34 34h6v1h-6zM41 34h2v1h-2zM10 35h2v1h-2zM14 35h2v1h-2zM18 35h2v1h-2zM21 35h2v1h-2zM24 35h2v1h-2zM27 35h1v1h-1zM29 35h2v1h-2zM33 35h2v1h-2zM38 35h2v1h-2zM41 35h2v1h-2zM2 36h7v1h-7zM10 36h2v1h-2zM13 36h5v1h-5zM21 36h5v1h-5zM29 36h4v1h-4zM34 36h1v1h-1zM36 36h1v1h-1zM38 36h3v1h-3zM42 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h2v1h-2zM19 37h1v1h-1zM21 37h1v1h-1zM24 37h1v1h-1zM26 37h2v1h-2zM29 37h2v1h-2zM32 37h1v1h-1zM34 37h1v1h-1zM38 37h2v1h-2zM2 38h1v1h-1zM4 38h3v1h-3zM8 38h1v1h-1zM11 38h4v1h-4zM16 38h4v1h-4zM21 38h1v1h-1zM23 38h3v1h-3zM27 38h1v1h-1zM30 38h10v1h-10zM41 38h2v1h-2zM2 39h1v1h-1zM4 39h3v1h-3zM8 39h1v1h-1zM13 39h1v1h-1zM16 39h1v1h-1zM18 39h1v1h-1zM22 39h5v1h-5zM29 39h2v1h-2zM32 39h1v1h-1zM34 39h1v1h-1zM37 39h2v1h-2zM40 39h2v1h-2zM2 40h1v1h-1zM4 40h3v1h-3zM8 40h1v1h-1zM10 40h2v1h-2zM14 40h1v1h-1zM16 40h1v1h-1zM21 40h1v1h-1zM25 40h1v1h-1zM29 40h2v1h-2zM33 40h3v1h-3zM38 40h3v1h-3zM42 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM13 41h3v1h-3zM17 41h1v1h-1zM22 41h1v1h-1zM24 41h1v1h-1zM28 41h1v1h-1zM32 41h1v1h-1zM34 41h1v1h-1zM39 41h1v1h-1zM2 42h7v1h-7zM10 42h1v1h-1zM14 42h3v1h-3zM20 42h1v1h-1zM22 42h1v1h-1zM25 42h2v1h-2zM29 42h2v1h-2zM32 42h1v1h-1zM34 42h1v1h-1zM38 42h2v1h-2zM42 42h1v1h-1z"/></svg><small>สแกนเพื่อดูแผนที่</small></div>
 
     <div class="theme"><span class="lbl">THEME :</span><div class="dots" id="dots"></div></div>
     <div class="theme-note" id="themeNote"></div>
@@ -270,8 +271,8 @@ var WEDDING = {
   groomFull: 'ร้อยตรีณฐกร บัวภา (ก้อง)',
   brideFull: 'นางสาวณัฐกมล นุริตมนตรี (มิ้ว)',
   monoLeft: 'M', monoRight: 'K',
-  dateISO: '2027-01-16T08:19:00+07:00',   // วัน-เวลาเริ่มงาน (เวลาไทย)
-  endISO:  '2027-01-16T14:00:00+07:00',
+  dateISO: '2027-01-16T08:09:00+07:00',   // วัน-เวลาเริ่มงาน (เวลาไทย)
+  endISO:  '2027-01-16T15:00:00+07:00',
   dayNum: '16', month: 'JANUARY', year: '2027',
   venueTh: 'ณ ห้องนภาลัย โรงแรมราชาวดี แอร์พอร์ต ขอนแก่น',
   venueEn: 'Rachawadee Khonkaen Airport Hotel',
@@ -279,36 +280,38 @@ var WEDDING = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('โรงแรมราชาวดี แอร์พอร์ต ขอนแก่น Rachawadee Khonkaen Airport Hotel'),
   hashtag: '#MILKKONGWEDDING',
   // โทนสีการแต่งกาย: น้ำตาล (Earth tone) + ชมพูพาสเทล + ฟ้าอ่อน
-  dressColors: ['#c9a882', '#8a6a48', '#5a3e28', '#f4c6cf', '#bcd8ec'],
-  themeNote: 'Earth Tone · ชมพูพาสเทล · ฟ้าอ่อน',
+  dressColors: ['#f6a393', '#e2b9ff', '#ffe473', '#96f0a6', '#65a781', '#bababa'],
+  themeNote: 'Pastel and Earth-Tone',
   schedule: [
-    { t: '08.19', d: 'พิธีแห่ขันหมาก' },
+    { t: '08.09', d: 'พิธีแห่ขันหมาก' },
     { t: '09.09', d: 'พิธีรับไหว้' },
     { t: '09.49', d: 'พิธีหลั่งน้ำสังข์' },
-    { t: '11.00', d: 'ฉลองมงคลสมรส' }
+    { t: '11.30', d: 'ฉลองมงคลสมรส' }
   ],
   deadlineText: '25 ธันวาคม 2569',
   letter: 'ขอบคุณที่สละเวลาตอบรับคำเชิญ การมีท่านร่วมเป็นส่วนหนึ่งในวันสำคัญ คือของขวัญที่มีค่าที่สุดสำหรับเราทั้งสองคน',
   // ===== รูปภาพ: ใส่ ID รูปจาก Google Drive (ส่วนระหว่าง /d/ กับ /view ในลิงก์แชร์) หรือลิงก์รูป =====
   bgImage: BG_RINGS,  // ภาพพื้นหลังบนมือถือ (จอแนวตั้ง): BG_RINGS = รูปแหวน / '' = พื้นผ้าซาตินขาว / หรือใส่ ID รูปจาก Drive
   bgImageWide: BG_RINGS_WIDE,  // ภาพพื้นหลังบนคอม/แท็บเล็ตแนวนอน (ว่าง '' = ใช้รูปเดียวกับมือถือ)
-  couplePhoto: '1ptw-m7wFOrwZgaZ0XNS8q5KZSdkaHyK0',   // รูปในหน้าขอบคุณ: 1D7A8228 (ว่าง '' = ไม่แสดง)
+  couplePhoto: '1n1EHqAKyEXeTqcGLG8gKExsoj71tn0j7',   // รูปในหน้าขอบคุณ: 04.jpg (ว่าง '' = ไม่แสดง)
   // รูปในแกลเลอรี: ID รูปจาก Google Drive เรียงตามลำดับ / ว่าง = ซ่อนแกลเลอรี
   // รูปแนวนอนใส่ pos เพื่อเลือกจุดกึ่งกลางที่จะครอป (เช่น '31% 50%' = เลื่อนไปทางซ้าย)
   gallery: [
-    { id: '1GUcEK0gjfLL8WHKzgscx4AED3n1fdqkO', pos: '31% 50%' },  // 1W9A3024
-    '1vLpVVhSROeM-aMZ6n_v6NkLe-NexiKpu',  // 1W9A3152
-    '1RWzdh42ehjFS3IKQ1tKj8QGxmrm0CGKw',  // 1W9A3216
-    '11lYyKkVP1t0o2sOdy2DtD1RktxoA9TjV',  // 1W9A3329-2
-    '1YnwjeNlPDI7omgu0gTsE0UaAV8DFdZTw',  // 1W9A3420
-    '18AkaFKgYVwh9sDbGxwLoQEvCtEoF68bo',  // 1W9A3456
-    '1Z8bSViWlJPiP1ufJCweRfxC34N0C3wf6',  // 1W9A3491
-    '1SZm7CAY8OZaGABQoxlT1F2UZrXDHJ4o6',  // 1W9A3502
-    '1ptw-m7wFOrwZgaZ0XNS8q5KZSdkaHyK0',  // 1D7A8228
-    { id: '1S-rypEsN7gSFBFC12TM_UMknlX0C6H5g', pos: '33% 50%' },  // 1D7A8244
-    { id: '1iJUVRKXB8nWeKuKYEht7AzHCouAz_03O', pos: '33% 50%' },  // 1D7A8318
-    '1ZqgAgiju5xTqgk1YJffzpYAWRzh-nVo2'  // 1W9A2784
+    { id: '1g0HqdXsxUrqw3n15doBE1--x1TXxBSuA', pos: '31% 50%' },  // 01.jpg
+    { id: '15CcJlP7LtC-O9Jig-9PHL_OSsWWpiDmP', pos: '33% 50%' },  // 02.jpg
+    { id: '19mp4k8l777y6ejs0-m2c6_RN7W8zMRqI', pos: '33% 50%' },  // 03.jpg
+    '1n1EHqAKyEXeTqcGLG8gKExsoj71tn0j7',  // 04.jpg
+    '1mxvgYzXeYRAbby3L_6HYMVzLk3rNQDhX',  // 05.jpg
+    '1JXpvY20voyAx5an2S2cfpKMXJOkUUKIc',  // 06.jpg
+    '1o1YRwdSNvdDwenUjIZzgJP6nSP1kU4A7',  // 07.jpg
+    '1m9WwyCtuGFVEcRTHHW_AI9so9E2T4EtB',  // 08.jpg
+    '10mIbySsQWlYcUAIxCjIVovT-0ta5UGP6',  // 09.jpg
+    '1g8k84FLSVH-r0GYUtWcNYL7aoUV9Vm7X',  // 10.jpg
+    '19gRsGE6YWLDwWIZAKdfwqrTfbN_p1N5D',  // 11.jpg
+    '1UOpoU8Bzez6fomLzedItdmpJt5oBxAR9'  // 12.jpg
   ],
+  music: 'music.mp3',   // เพลงพื้นหลัง (ไฟล์อยู่ข้าง index.html บน GitHub / ว่าง '' = ไม่มีเพลง)
+  musicVolume: 0.35,    // ความดังเพลง 0–1
   galleryAutoSec: 3.5,   // แกลเลอรีเลื่อนเองทุกกี่วินาที (0 = ไม่เลื่อนเอง)
   maxFollowers: 10,
   // ลิงก์ Apps Script (/exec) ที่ใช้บันทึกคำตอบลง Google Sheet
@@ -414,6 +417,32 @@ if (WEDDING.gallery.length) {
     }, WEDDING.galleryAutoSec * 1000);
   }
 } else $('gallery').style.display = 'none';
+
+// ---- เพลงพื้นหลัง: เริ่มเมื่อแขกแตะหน้าจอครั้งแรก (มือถือไม่อนุญาตให้เล่นเองก่อนแตะ) ----
+if (WEDDING.music) {
+  var bgm = new Audio(WEDDING.music);
+  bgm.loop = true; bgm.preload = 'auto'; bgm.volume = 0;
+  var bgmStarted = false;
+  var fadeIn = function(){
+    var v = 0, target = WEDDING.musicVolume;
+    var f = setInterval(function(){ v = Math.min(target, v + target / 25); bgm.volume = v; if (v >= target) clearInterval(f); }, 100);
+  };
+  var startBgm = function(){
+    if (bgmStarted) return;
+    var p = bgm.play();
+    if (p && p.then) {
+      p.then(function(){ bgmStarted = true; fadeIn(); removeStart(); }).catch(function(){});
+    } else { bgmStarted = true; fadeIn(); removeStart(); }
+  };
+  var startEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
+  var removeStart = function(){ startEvents.forEach(function(ev){ document.removeEventListener(ev, startBgm, true); }); };
+  startEvents.forEach(function(ev){ document.addEventListener(ev, startBgm, true); });
+  // สลับไปแอปอื่น = หยุด / กลับมา = เล่นต่อ
+  document.addEventListener('visibilitychange', function(){
+    if (!bgmStarted) return;
+    if (document.hidden) bgm.pause(); else bgm.play().catch(function(){});
+  });
+}
 
 // ---- นับถอยหลัง (อัปเดตทุกวินาที) ----
 var weddingTime = new Date(WEDDING.dateISO).getTime();
